@@ -1,0 +1,63 @@
+{
+  "selected_at": "2026-12-10T19:49:25.213969+07:00",
+  "selected_method": "translated_bm25",
+  "settings": {
+    "corpus": {
+      "output": "data/processed/baseline",
+      "max_tokens": 384,
+      "sources": [
+        {
+          "id": "srd-5.1",
+          "version": "2014",
+          "path": "data/raw/srd-5.1/cc-srd5.md",
+          "format": "markdown",
+          "url": "https://github.com/gabrielrega/cc-srd5",
+          "license": "CC BY 4.0",
+          "exclude": [
+            "Legal Information"
+          ]
+        },
+        {
+          "id": "srd-5.2.1",
+          "version": "2024",
+          "path": "data/interim/srd_2024/pages.jsonl",
+          "format": "pages",
+          "url": "https://www.dndbeyond.com/srd",
+          "license": "CC BY 4.0",
+          "exclude": []
+        }
+      ]
+    },
+    "embedding": {
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "device": "cpu",
+      "batch_size": 8,
+      "max_length": 512
+    },
+    "retrieval": {
+      "top_k": 5,
+      "title_weight": 3,
+      "remove_stopwords": false
+    },
+    "generation": {
+      "base_url": "https://api.aitunnel.ru/v1",
+      "model": "openai/gpt-4.1-mini",
+      "reasoning_enabled": false,
+      "temperature": 0.2,
+      "max_tokens": 700,
+      "translation_max_tokens": 256,
+      "max_context_chars": 10000,
+      "timeout": 90
+    },
+    "evaluation": {
+      "questions": "data/evaluation/cases.jsonl",
+      "seed": 42
+    }
+  },
+  "code_hash": "b6933ba98e2b3f44aeaf9997e64e6bbabd630773855fdaf409c8c7b57837888a",
+  "questions_sha256": "efb3783f4c69bc3809f1438af887a2c2dcfbbf269d050881a02829ea536a096a",
+  "corpus_hash": "2c905aef78e3e2a9eecce872cd2577f1bea4811426f5d10afc4d47c82f9556f5",
+  "dev_results_sha256": "2274902ced83923419ee3782b6d196d7dbf862c08ad35d65afc73524b67815b0",
+  "rationale": "Dev: success 33/40 vs BM25 26/40 and E5 16/40. k5 retrieves more evidence than k3; t256 gives no retrieval gain. Stopword removal improves one evidence-equivalent on 36 answerable questions; retain unmodified query as conservative baseline, no claim of benefit in answer quality. Test has not been run at selection."
+}

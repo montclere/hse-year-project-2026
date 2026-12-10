@@ -1,0 +1,320 @@
+{
+  "questions_sha256": "efb3783f4c69bc3809f1438af887a2c2dcfbbf269d050881a02829ea536a096a",
+  "translations_sha256": "a5b4d4c14bbd25f2c24497b34cf0d05d0ac82075088a19b12b2964e3265f7069",
+  "translation_source": "runs/dev-translated-v2.jsonl",
+  "corpus_hashes": [
+    "2c905aef78e3e2a9eecce872cd2577f1bea4811426f5d10afc4d47c82f9556f5",
+    "d61b3777cdf951139fa239631cce79cf0181c159125bb9a9c386626bd7adaa01"
+  ],
+  "settings": {
+    "corpus": {
+      "output": "data/processed/baseline",
+      "max_tokens": 384,
+      "sources": [
+        {
+          "id": "srd-5.1",
+          "version": "2014",
+          "path": "data/raw/srd-5.1/cc-srd5.md",
+          "format": "markdown",
+          "url": "https://github.com/gabrielrega/cc-srd5",
+          "license": "CC BY 4.0",
+          "exclude": [
+            "Legal Information"
+          ]
+        },
+        {
+          "id": "srd-5.2.1",
+          "version": "2024",
+          "path": "data/interim/srd_2024/pages.jsonl",
+          "format": "pages",
+          "url": "https://www.dndbeyond.com/srd",
+          "license": "CC BY 4.0",
+          "exclude": []
+        }
+      ]
+    },
+    "embedding": {
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "device": "cpu",
+      "batch_size": 8,
+      "max_length": 512
+    },
+    "retrieval": {
+      "top_k": 5,
+      "title_weight": 3,
+      "remove_stopwords": false
+    },
+    "generation": {
+      "base_url": "https://api.aitunnel.ru/v1",
+      "model": "openai/gpt-4.1-mini",
+      "reasoning_enabled": false,
+      "temperature": 0.2,
+      "max_tokens": 700,
+      "translation_max_tokens": 256,
+      "max_context_chars": 10000,
+      "timeout": 90
+    },
+    "evaluation": {
+      "questions": "data/evaluation/cases.jsonl",
+      "seed": 42
+    }
+  },
+  "script_sha256": "759560debf8ea2c1ddd7befd5acdafe6f78caa5a9c105f7d592def6dd6ab3855",
+  "samples": [
+    {
+      "seed": 11,
+      "fraction": 0.1,
+      "sections": {
+        "2014": 202,
+        "2024": 264
+      },
+      "sample_hash": "e79c7bad5ad6f57802d2b0f9df83db1f04f1ae91675b7b049d1eb35e71a083ce"
+    },
+    {
+      "seed": 11,
+      "fraction": 0.25,
+      "sections": {
+        "2014": 506,
+        "2024": 661
+      },
+      "sample_hash": "3e420af5ecb6062c4a534f06da0b13c4a7dfba45da10e19a1289e5011048ef67"
+    },
+    {
+      "seed": 11,
+      "fraction": 0.5,
+      "sections": {
+        "2014": 1012,
+        "2024": 1322
+      },
+      "sample_hash": "834c5d44a78312c05d9a91593e8eb7e71f213f85a400e48ac5457641be0a82a3"
+    },
+    {
+      "seed": 11,
+      "fraction": 1,
+      "sections": {
+        "2014": 2025,
+        "2024": 2645
+      },
+      "sample_hash": "f6ab876cfb0a40dd1c801807db025210ca0ab61cc34699202f5e64cccd995ac5"
+    },
+    {
+      "seed": 22,
+      "fraction": 0.1,
+      "sections": {
+        "2014": 202,
+        "2024": 264
+      },
+      "sample_hash": "514946e88e78a6bb21ab478f2a21c24584deab4b657e06ccc0eec8556915ae3a"
+    },
+    {
+      "seed": 22,
+      "fraction": 0.25,
+      "sections": {
+        "2014": 506,
+        "2024": 661
+      },
+      "sample_hash": "4fa8d5a3d5607a105eec5d38fcf3f5f79e9b5314fab969b69d34bcd766e614f0"
+    },
+    {
+      "seed": 22,
+      "fraction": 0.5,
+      "sections": {
+        "2014": 1012,
+        "2024": 1322
+      },
+      "sample_hash": "cabcc8708e8db8cfc20e14bb9a184394fff96568a9b3bfd41f24b6b6799e95bf"
+    },
+    {
+      "seed": 22,
+      "fraction": 1,
+      "sections": {
+        "2014": 2025,
+        "2024": 2645
+      },
+      "sample_hash": "f6ab876cfb0a40dd1c801807db025210ca0ab61cc34699202f5e64cccd995ac5"
+    },
+    {
+      "seed": 33,
+      "fraction": 0.1,
+      "sections": {
+        "2014": 202,
+        "2024": 264
+      },
+      "sample_hash": "9d99bf40ee64f39a3823d1a3003206891d472ee22faec98d3ec2e76f51abfe2c"
+    },
+    {
+      "seed": 33,
+      "fraction": 0.25,
+      "sections": {
+        "2014": 506,
+        "2024": 661
+      },
+      "sample_hash": "6537887b2644c7cb055af34e29051c38048f1c3e6fba3b4c83b3bab7fd4be945"
+    },
+    {
+      "seed": 33,
+      "fraction": 0.5,
+      "sections": {
+        "2014": 1012,
+        "2024": 1322
+      },
+      "sample_hash": "e181e1fb767377bc3d0fb1242b6eb86899ee314df6043b29e4d667d4aeea5ef1"
+    },
+    {
+      "seed": 33,
+      "fraction": 1,
+      "sections": {
+        "2014": 2025,
+        "2024": 2645
+      },
+      "sample_hash": "f6ab876cfb0a40dd1c801807db025210ca0ab61cc34699202f5e64cccd995ac5"
+    }
+  ],
+  "summary": [
+    {
+      "variant": "bm25_ru_title1",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.6666666666666666,
+      "evidence_recall": 0.6388888888888888,
+      "seed_std": null
+    },
+    {
+      "variant": "bm25_ru_title3",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.6944444444444444,
+      "evidence_recall": 0.6805555555555556,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_ru_k5_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.3888888888888889,
+      "evidence_recall": 0.3888888888888889,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_ru_k3_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.3611111111111111,
+      "evidence_recall": 0.3611111111111111,
+      "seed_std": null
+    },
+    {
+      "variant": "bm25_en_title1",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.8333333333333334,
+      "evidence_recall": 0.8194444444444444,
+      "seed_std": null
+    },
+    {
+      "variant": "bm25_en_title3",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.9722222222222222,
+      "evidence_recall": 0.9305555555555556,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_en_k5_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.8333333333333334,
+      "evidence_recall": 0.7916666666666666,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_en_k3_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.75,
+      "evidence_recall": 0.7222222222222222,
+      "seed_std": null
+    },
+    {
+      "variant": "translated_k5_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.8888888888888888,
+      "evidence_recall": 0.8611111111111112,
+      "seed_std": null
+    },
+    {
+      "variant": "translated_k3_t384",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.8055555555555556,
+      "evidence_recall": 0.7777777777777778,
+      "seed_std": null
+    },
+    {
+      "variant": "translated_stopwords",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.9166666666666666,
+      "evidence_recall": 0.8888888888888888,
+      "seed_std": null
+    },
+    {
+      "variant": "translated_k5_t256",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.8888888888888888,
+      "evidence_recall": 0.8611111111111112,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_ru_k5_t256",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.3888888888888889,
+      "evidence_recall": 0.3888888888888889,
+      "seed_std": null
+    },
+    {
+      "variant": "dense_en_k5_t256",
+      "fraction": 1,
+      "n": 36,
+      "hit_at_k": 0.7777777777777778,
+      "evidence_recall": 0.75,
+      "seed_std": null
+    },
+    {
+      "variant": "source_coverage",
+      "fraction": 0.1,
+      "n": 108,
+      "hit_at_k": 0.08333333333333333,
+      "evidence_recall": 0.0787037037037037,
+      "seed_std": 0.07649403537897363
+    },
+    {
+      "variant": "source_coverage",
+      "fraction": 0.25,
+      "n": 108,
+      "hit_at_k": 0.18518518518518517,
+      "evidence_recall": 0.1712962962962963,
+      "seed_std": 0.12830005981991682
+    },
+    {
+      "variant": "source_coverage",
+      "fraction": 0.5,
+      "n": 108,
+      "hit_at_k": 0.37962962962962965,
+      "evidence_recall": 0.3611111111111111,
+      "seed_std": 0.17402727897418985
+    },
+    {
+      "variant": "source_coverage",
+      "fraction": 1,
+      "n": 108,
+      "hit_at_k": 0.8888888888888888,
+      "evidence_recall": 0.8611111111111112,
+      "seed_std": 0.0
+    }
+  ]
+}

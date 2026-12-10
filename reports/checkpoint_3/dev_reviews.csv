@@ -1,0 +1,161 @@
+﻿key,correct,supported,version_error,reviewer_kind,notes
+fireball-damage-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+fireball-damage-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-damage-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-damage-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+fireball-damage-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-damage-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-save-2014:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+fireball-save-2014:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+fireball-save-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+fireball-save-2024:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+fireball-save-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+fireball-save-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+counterspell-low-2014:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+counterspell-low-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-low-2014:dense:ru:42,0,0,0,assistant,"Проверку делает заклинатель Counterspell, а не цель."
+counterspell-low-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+counterspell-low-2024:bm25:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+counterspell-low-2024:dense:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+counterspell-high-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+counterspell-high-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-high-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+counterspell-high-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+counterspell-high-2024:bm25:ru:42,1,1,0,assistant,"Механика спасброска пересказана верно, но status=insufficient_evidence: успех не засчитан."
+counterspell-high-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+cure-wounds-base-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+cure-wounds-base-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-base-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-base-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+cure-wounds-base-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-base-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+cure-wounds-upcast-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+cure-wounds-upcast-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-use-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+guidance-use-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-use-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+guidance-use-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+guidance-use-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-use-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+guidance-poisoned-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+guidance-poisoned-2014:bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение не подтверждено цитатами контекста."
+guidance-poisoned-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+guidance-poisoned-2024:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+guidance-poisoned-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+guidance-poisoned-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-effect-2014:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+resistance-effect-2014:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-effect-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-effect-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+resistance-effect-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-effect-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-fireball-2014:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+resistance-fireball-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+resistance-fireball-2014:dense:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+resistance-fireball-2024:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+resistance-fireball-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+resistance-fireball-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-ac-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+mage-armor-ac-2014:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-ac-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-ac-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+mage-armor-ac-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-ac-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-equipment-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+mage-armor-equipment-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+mage-armor-equipment-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+mage-armor-equipment-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+mage-armor-equipment-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+mage-armor-equipment-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+misty-step-distance-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+misty-step-distance-2014:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+misty-step-distance-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+misty-step-distance-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+misty-step-distance-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+misty-step-distance-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+misty-step-destination-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+misty-step-destination-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-destination-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-destination-2024:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+misty-step-destination-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-destination-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-targets-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+feather-fall-targets-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-targets-2014:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+feather-fall-targets-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+feather-fall-targets-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-targets-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+feather-fall-landing-2014:no_context:ru:42,0,0,0,assistant,60 футов за раунд ошибочно переведены в 18 метров в секунду.
+feather-fall-landing-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-landing-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-landing-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+feather-fall-landing-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-landing-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+poisoned-checks-2014:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+poisoned-checks-2014:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+poisoned-checks-2014:dense:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение не подтверждено цитатами контекста."
+poisoned-checks-2024:no_context:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+poisoned-checks-2024:bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+poisoned-checks-2024:dense:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+frightened-approach-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; источников нет в режиме no_context.
+frightened-approach-2014:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+frightened-approach-2014:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+frightened-approach-2024:no_context:ru:42,0,0,0,assistant,"Ответ противоречит сам себе: сначала разрешает добровольное приближение, затем запрещает."
+frightened-approach-2024:bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+frightened-approach-2024:dense:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+unknown-spell-2014:no_context:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2014:bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2014:dense:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:no_context:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:dense:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:no_context:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:dense:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:no_context:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:dense:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+fireball-damage-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-damage-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-save-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+fireball-save-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-low-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-low-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-high-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+counterspell-high-2024:translated_bm25:ru:42,0,0,0,assistant,Ошибочно возвращена ячейка Counterspell; в источнике возвращается ячейка прерванного заклинания цели.
+cure-wounds-base-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-base-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+cure-wounds-upcast-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-use-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-use-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+guidance-poisoned-2014:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение не подтверждено цитатами контекста."
+guidance-poisoned-2024:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение не подтверждено цитатами контекста."
+resistance-effect-2014:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-effect-2024:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ на отвечаемый вопрос; нужных правил в контексте обычно нет.
+resistance-fireball-2014:translated_bm25:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+resistance-fireball-2024:translated_bm25:ru:42,0,0,0,assistant,Содержание не соответствует эталону.
+mage-armor-ac-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+mage-armor-ac-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+mage-armor-equipment-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+mage-armor-equipment-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-distance-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-distance-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-destination-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+misty-step-destination-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-targets-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-targets-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-landing-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+feather-fall-landing-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+poisoned-checks-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+poisoned-checks-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+frightened-approach-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+frightened-approach-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источником.
+unknown-spell-2014:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.

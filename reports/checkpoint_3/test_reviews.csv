@@ -1,0 +1,161 @@
+﻿key,correct,supported,version_error,reviewer_kind,notes
+healing-word-amount-2014:no_context:ru:42,0,0,0,assistant,Без выбора класса ошибочно зафиксирован модификатор Харизмы вместо заклинательной характеристики.
+healing-word-amount-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+healing-word-amount-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+healing-word-amount-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+healing-word-action-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+healing-word-action-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+healing-word-action-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+healing-word-action-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+magic-missile-darts-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+magic-missile-darts-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+magic-missile-darts-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+magic-missile-darts-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+magic-missile-targets-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+magic-missile-targets-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+magic-missile-targets-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+magic-missile-targets-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shield-ac-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+shield-ac-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shield-ac-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+shield-ac-2024:translated_bm25:ru:42,0,0,0,assistant,"Ложный отказ: отвечаемый вопрос, нужного правила в контексте нет."
+shield-duration-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+shield-duration-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shield-duration-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+shield-duration-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+hold-person-target-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+hold-person-target-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+hold-person-target-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+hold-person-target-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+hold-person-repeat-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+hold-person-repeat-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+hold-person-repeat-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+hold-person-repeat-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+invisibility-attack-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+invisibility-attack-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+invisibility-attack-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+invisibility-attack-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+invisibility-duration-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+invisibility-duration-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+invisibility-duration-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+invisibility-duration-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+haste-extra-action-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+haste-extra-action-2014:translated_bm25:ru:42,0,0,0,assistant,Dash переведён как Бросок: в перечне появилось неверное действие вместо Рывка.
+haste-extra-action-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+haste-extra-action-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+haste-end-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+haste-end-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+haste-end-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+haste-end-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+slow-actions-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+slow-actions-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+slow-actions-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+slow-actions-2024:translated_bm25:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+slow-casting-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+slow-casting-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+slow-casting-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+slow-casting-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+sleep-mechanism-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+sleep-mechanism-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+sleep-mechanism-2024:no_context:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+sleep-mechanism-2024:translated_bm25:ru:42,0,0,1,assistant,Добавлено правило редакции 2014 вместо выбранной 2024.
+sleep-immunities-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+sleep-immunities-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+sleep-immunities-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+sleep-immunities-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+bless-rolls-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+bless-rolls-2014:translated_bm25:ru:42,0,0,0,assistant,"Ложный отказ: отвечаемый вопрос, нужного правила в контексте нет."
+bless-rolls-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+bless-rolls-2024:translated_bm25:ru:42,0,0,0,assistant,"Ложный отказ: отвечаемый вопрос, нужного правила в контексте нет."
+bless-concentration-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+bless-concentration-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+bless-concentration-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+bless-concentration-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+bane-save-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+bane-save-2014:translated_bm25:ru:42,0,0,0,assistant,"Ложный отказ: отвечаемый вопрос, нужного правила в контексте нет."
+bane-save-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+bane-save-2024:translated_bm25:ru:42,0,0,0,assistant,"Ложный отказ: отвечаемый вопрос, нужного правила в контексте нет."
+bane-targets-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+bane-targets-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+bane-targets-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+bane-targets-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shocking-grasp-reactions-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+shocking-grasp-reactions-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shocking-grasp-reactions-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+shocking-grasp-reactions-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shocking-grasp-metal-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+shocking-grasp-metal-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+shocking-grasp-metal-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+shocking-grasp-metal-2024:translated_bm25:ru:42,0,0,0,assistant,"Основной ответ верен, но дополнительное утверждение о преимуществе от Heat Metal неверно: помеха атакам цели не даёт преимущества атакам по ней."
+silence-verbal-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+silence-verbal-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+silence-verbal-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+silence-verbal-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+silence-sound-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+silence-sound-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+silence-sound-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+silence-sound-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+blinded-attacks-2014:no_context:ru:42,0,0,0,assistant,"Для проверок, требующих зрения, указана помеха вместо автоматического провала."
+blinded-attacks-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+blinded-attacks-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+blinded-attacks-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+deafened-checks-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+deafened-checks-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+deafened-checks-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+deafened-checks-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+grappled-speed-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+grappled-speed-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+grappled-speed-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+grappled-speed-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+incapacitated-reaction-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+incapacitated-reaction-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+incapacitated-reaction-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+incapacitated-reaction-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+paralyzed-saves-2014:no_context:ru:42,0,0,0,assistant,Автоматический провал ошибочно распространён на все спасброски.
+paralyzed-saves-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+paralyzed-saves-2024:no_context:ru:42,0,0,0,assistant,Автоматический провал ошибочно распространён со спасбросков на проверки характеристик.
+paralyzed-saves-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+prone-ranged-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+prone-ranged-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+prone-ranged-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+prone-ranged-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+restrained-dexterity-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+restrained-dexterity-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+restrained-dexterity-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+restrained-dexterity-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+stunned-attacks-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+stunned-attacks-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+stunned-attacks-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+stunned-attacks-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-missiles-shield-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+combo-missiles-shield-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-missiles-shield-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+combo-missiles-shield-2024:translated_bm25:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+combo-haste-slow-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-haste-slow-2014:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение о Haste не подтверждено цитатами контекста."
+combo-haste-slow-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-haste-slow-2024:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое утверждение о Haste не подтверждено цитатами контекста."
+combo-bless-bane-2014:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+combo-bless-bane-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-bless-bane-2024:no_context:ru:42,0,0,0,assistant,Ответ неверен или существенно неполон по эталону.
+combo-bless-bane-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-hold-reaction-2014:no_context:ru:42,0,0,0,assistant,Не раскрыта запрошенная цепочка Paralyzed → Incapacitated → запрет реакций; вместо неё дано общее объяснение через движение/действия.
+combo-hold-reaction-2014:translated_bm25:ru:42,0,0,0,assistant,Не раскрыта запрошенная цепочка Paralyzed → Incapacitated → запрет реакций; вместо неё дано общее объяснение через движение/действия.
+combo-hold-reaction-2024:no_context:ru:42,0,0,0,assistant,Не раскрыта запрошенная цепочка Paralyzed → Incapacitated → запрет реакций; вместо неё дано общее объяснение через движение/действия.
+combo-hold-reaction-2024:translated_bm25:ru:42,0,0,0,assistant,Не раскрыта запрошенная цепочка Paralyzed → Incapacitated → запрет реакций; вместо неё дано общее объяснение через движение/действия.
+combo-silence-hearing-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-silence-hearing-2014:translated_bm25:ru:42,0,0,0,assistant,Вместо автоматического провала дана неопределённая альтернатива невозможны или значительно затруднены; определения Deafened в контексте нет.
+combo-silence-hearing-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-silence-hearing-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-invisible-restrained-2014:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-invisible-restrained-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+combo-invisible-restrained-2024:no_context:ru:42,1,0,0,assistant,Верно по содержанию; режим без источников.
+combo-invisible-restrained-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён источниками.
+unknown-campaign-secret-2014:no_context:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-campaign-secret-2014:translated_bm25:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-campaign-secret-2024:no_context:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-campaign-secret-2024:translated_bm25:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-custom-item-2014:no_context:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-custom-item-2014:translated_bm25:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-custom-item-2024:no_context:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.
+unknown-custom-item-2024:translated_bm25:ru:42,1,0,0,assistant,Содержательно корректный отказ; значение status проверяется отдельно.

@@ -1,0 +1,121 @@
+﻿key,correct,supported,version_error,reviewer_kind,notes
+fireball-damage-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-damage-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2024:translated_bm25:ru:42,0,0,0,assistant,Ошибочно возвращена ячейка Counterspell вместо ячейки прерванного заклинания цели.
+cure-wounds-base-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-base-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-poisoned-2014:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое правило Poisoned отсутствует в процитированном контексте."
+guidance-poisoned-2024:translated_bm25:ru:42,1,0,0,assistant,"Содержание верно, но ключевое правило Poisoned отсутствует в процитированном контексте."
+resistance-effect-2014:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-effect-2024:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2014:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2024:translated_bm25:ru:42,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+mage-armor-ac-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-ac-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2014:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2024:translated_bm25:ru:42,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+unknown-spell-2014:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:translated_bm25:ru:42,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+fireball-damage-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-damage-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-damage-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-damage-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+fireball-save-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-low-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+counterspell-high-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-base-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-base-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-base-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-base-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+cure-wounds-upcast-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-use-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-poisoned-2014:translated_bm25:ru:11,1,0,0,assistant,"Содержание верно, но ключевое правило Poisoned отсутствует в процитированном контексте."
+guidance-poisoned-2014:translated_bm25:ru:22,1,0,0,assistant,"Содержание верно, но ключевое правило Poisoned отсутствует в процитированном контексте."
+guidance-poisoned-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+guidance-poisoned-2024:translated_bm25:ru:22,1,0,0,assistant,"Содержание верно, но ключевое правило Poisoned отсутствует в процитированном контексте."
+resistance-effect-2014:translated_bm25:ru:11,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-effect-2014:translated_bm25:ru:22,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-effect-2024:translated_bm25:ru:11,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-effect-2024:translated_bm25:ru:22,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2014:translated_bm25:ru:11,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2014:translated_bm25:ru:22,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2024:translated_bm25:ru:11,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+resistance-fireball-2024:translated_bm25:ru:22,0,0,0,assistant,Ложный отказ или неподтверждённое неверное правило; сравнение с эталоном.
+mage-armor-ac-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-ac-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-ac-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-ac-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+mage-armor-equipment-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-distance-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+misty-step-destination-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-targets-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+feather-fall-landing-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+poisoned-checks-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2014:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2014:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2024:translated_bm25:ru:11,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+frightened-approach-2024:translated_bm25:ru:22,1,1,0,assistant,Существенный ответ подтверждён; статус отказа учитывается отдельно.
+unknown-spell-2014:translated_bm25:ru:11,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2014:translated_bm25:ru:22,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:translated_bm25:ru:11,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-spell-2024:translated_bm25:ru:22,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:translated_bm25:ru:11,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2014:translated_bm25:ru:22,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:translated_bm25:ru:11,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
+unknown-table-rule-2024:translated_bm25:ru:22,1,0,0,assistant,Корректный отказ для неизвестного домашнего правила.
