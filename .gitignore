@@ -1,21 +1,5 @@
-# ===== Python =====
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-build/
-dist/
-*.egg-info/
-.eggs/
-pip-wheel-metadata/
-
-# ===== Виртуальные окружения =====
-.venv/
-venv/
-env/
-.conda/
-
-# ===== Секреты и переменные окружения =====
+# Локальные заметки и настройки
+/.local/
 .env
 .env.*
 !.env.example
@@ -23,57 +7,39 @@ env/
 *.key
 secrets/
 
-# ===== Jupyter =====
-.ipynb_checkpoints/
+# Python и виртуальные окружения
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
 
-# ===== Тесты, линтеры, кэши =====
+# Кеши и проверки
+.cache/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
 .coverage
 .coverage.*
 htmlcov/
-.cache/
 
-# ===== Данные и корпус документов =====
-data/raw/
-data/processed/
-data/interim/
-*.parquet
-*.feather
-
-# ===== Векторные индексы и хранилища =====
-*.faiss
-*.index
-chroma/
-chroma_db/
-qdrant_storage/
-
-# ===== Модели, чекпоинты, веса =====
-models/
-checkpoints/
-*.pt
-*.pth
-*.ckpt
-*.bin
-*.safetensors
-*.gguf
-*.onnx
-
-# ===== Логи экспериментов =====
-logs/
+# Исходные данные и производные артефакты
+/data/raw/
+/data/interim/
+/data/processed/
+/runs/
+/models/
+/checkpoints/
 *.log
-runs/
-wandb/
-mlruns/
-outputs/
 
-# ===== IDE =====
+# Редакторы и операционная система
 .vscode/
 .idea/
 *.swp
-
-# ===== macOS / Windows =====
 .DS_Store
 ._*
 Thumbs.db
