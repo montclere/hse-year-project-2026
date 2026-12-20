@@ -25,7 +25,7 @@ def test_invented_citation_is_invalid():
     assert "unknown_citation" in check_answer(answer, [chunk()], "dense")
 
 
-def test_no_context_generates_with_empty_documents_and_no_reference_answer():
+def test_no_context_generates_with_empty_documents_and_no_reference_answer(monkeypatch):
     captured = {}
 
     def create(**kwargs):
@@ -55,9 +55,8 @@ def test_no_context_generates_with_empty_documents_and_no_reference_answer():
     }
     generator.model = "fixed-model"
     generator.calls = 0
-    generator.client = SimpleNamespace(
-        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
-    )
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(generator, "client", client, raising=False)
     result = generator.answer("Вопрос", "2024", [], "no_context", 42)
     payload = json.loads(captured["messages"][1]["content"])
     assert payload == {

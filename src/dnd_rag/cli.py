@@ -123,6 +123,7 @@ def run_evaluation(settings, args):
                 search_query = query
                 search_method = method
                 if method == "translated_bm25":
+                    assert generator is not None
                     row["translation"] = generator.translate(query, seed)
                     if not row["translation"]["format_valid"]:
                         raise ValueError("Модель не вернула корректный перевод запроса")
@@ -245,41 +246,11 @@ def main():
                 read_jsonl(settings.corpus_dir / "sections.jsonl"),
             )
         elif args.command == "ask":
-            if args.method == "translated_bm25" and not args.generate:
-                raise ValueError("translated_bm25 использует API: нужен явный флаг --generate")
             from .generation import Generator
+            from .pipeline import Pipeline
 
             generator = Generator(settings) if args.generate else None
-            query, translation = args.question, None
-            if args.method == "translated_bm25":
-                translation = generator.translate(query, settings.raw["evaluation"]["seed"])
-                if not translation["format_valid"]:
-                    raise ValueError("Модель не вернула корректный перевод запроса")
-                query = translation["query"]
-            retriever = Retriever(settings)
-            hits, elapsed = retriever.timed_search(
-                query,
-                args.version,
-                "bm25" if translation else args.method,
-                settings.raw["retrieval"]["top_k"],
-            )
-            result = {
-                "question": args.question,
-                "version": args.version,
-                "method": args.method,
-                "hits": hits,
-                "retrieval_seconds": elapsed,
-                "search_query": query,
-                "translation": translation,
-            }
-            if args.generate:
-                result["answer"] = generator.answer(
-                    args.question,
-                    args.version,
-                    hits,
-                    args.method,
-                    settings.raw["evaluation"]["seed"],
-                )
+            result = Pipeline(settings, generator).ask(args.question, args.version, args.method)
             if args.output:
                 write_json(args.output, result)
         elif args.command == "evaluate":

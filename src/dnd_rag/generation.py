@@ -31,6 +31,16 @@ edition references and even false premises. Do not answer or correct the questio
 and do not add rules or facts. Return only a JSON object with one string field: query."""
 
 
+class InvalidModelResponse(ValueError):
+    """Провайдер вернул неполный ответ."""
+
+
+def message_text(response) -> str:
+    if not response.choices or not response.choices[0].message:
+        raise InvalidModelResponse("Модель не вернула сообщение")
+    return response.choices[0].message.content or ""
+
+
 def safe_usage(response) -> dict:
     usage = response.usage.model_dump() if response.usage else {}
     fields = {
@@ -119,7 +129,7 @@ class Generator:
         response, elapsed = self._complete(
             TRANSLATION_SYSTEM, {"question": question}, self.cfg["translation_max_tokens"], seed
         )
-        raw = response.choices[0].message.content or ""
+        raw = message_text(response)
         try:
             query = json.loads(raw)["query"]
             valid = isinstance(query, str) and bool(query.strip())
@@ -159,7 +169,7 @@ class Generator:
             "documents": documents,
         }
         response, elapsed = self._complete(SYSTEM, payload, self.cfg["max_tokens"], seed)
-        raw = response.choices[0].message.content or ""
+        raw = message_text(response)
         try:
             answer = json.loads(raw)
             if not isinstance(answer, dict):

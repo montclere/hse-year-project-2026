@@ -6,14 +6,17 @@ import time
 
 import numpy as np
 from rank_bm25 import BM25Okapi
-from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 from .storage import fingerprint, read_jsonl, write_json
 
 
 def words(text: str, remove_stopwords: bool = False) -> list[str]:
     tokens = re.findall(r"[^\W_]+", text.casefold())
-    return [t for t in tokens if not remove_stopwords or t not in ENGLISH_STOP_WORDS]
+    if not remove_stopwords:
+        return tokens
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+    return [t for t in tokens if t not in ENGLISH_STOP_WORDS]
 
 
 def load_corpus(directory):
@@ -117,6 +120,7 @@ class Retriever:
             query = self.model.encode(["query: " + question], prompt="", normalize_embeddings=True)[
                 0
             ]
+            assert self.vectors is not None
             scores = self.vectors[positions] @ query
         else:
             raise ValueError(f"Неизвестный метод поиска: {method}")

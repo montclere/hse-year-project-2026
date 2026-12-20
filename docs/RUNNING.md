@@ -1,6 +1,6 @@
 # Запуск и воспроизведение
 
-Команды выполняются из корня репозитория. Подготовка корпуса и поиск работают локально. Перевод и генерация через API выполняются только с `--generate` и оплачиваются у провайдера.
+Команды выполняются из корня репозитория. Подготовка корпуса и поиск работают локально. В CLI перевод и генерация требуют `--generate`. В сервисе их запускает `POST /forward`. Оба сценария оплачиваются у провайдера.
 
 ## 1. Окружение
 
@@ -160,8 +160,83 @@ MPLCONFIGDIR="$PWD/.cache/matplotlib" .venv/bin/python scripts/plot_checkpoint.p
 
 ```bash
 .venv/bin/python -m pytest -q
-.venv/bin/ruff check src tests scripts/compare_retrieval.py scripts/plot_checkpoint.py
-.venv/bin/ruff format --check src tests scripts/compare_retrieval.py scripts/plot_checkpoint.py
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/mypy
 ```
 
 Тесты используют локальные примеры и имитацию API-клиента; платных вызовов не делают.
+
+## 6. Сервис FastAPI
+
+### Подготовка
+
+Для обеих схем запуска нужен корпус из раздела 2. Сервис читает `chunks.jsonl` и `manifest.json` из `data/processed/baseline/`. Векторный индекс и E5 для выбранного поиска не нужны. При несовпадении хеша проверьте файлы и повторите `prepare` в окружении с `.[ml]` или `.[dev]`.
+
+Если корпус уже готов, в виртуальном окружении достаточно следующей установки.
+
+```bash
+.venv/bin/python -m pip install -e '.[api]'
+.venv/bin/python scripts/setup_service.py
+```
+
+Скрипт предлагает задать пароль администратора при первой настройке. Он создаёт каталог `runs/` и дополняет `.env`, сохраняя непустые значения. Укажите ключ AITunnel в этом файле. Переменные окружения процесса имеют приоритет.
+
+| Переменная | Назначение |
+|---|---|
+| `AITUNNEL_API_KEY` | Ключ для перевода и ответа |
+| `AITUNNEL_MODEL` | Необязательная замена модели из TOML |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` | Логин и хеш Argon2. Сохраните одинарные кавычки вокруг хеша в .env |
+| `JWT_SECRET`, `ACCESS_TOKEN_EXPIRE_MINUTES` | Секрет подписи и срок действия токена, по умолчанию 60 минут |
+| `DATABASE_URL` | Адрес БД для локального запуска и Alembic |
+| `POSTGRES_PASSWORD` | Сгенерированный пароль PostgreSQL для Compose |
+
+### На Mac без Docker
+
+По умолчанию скрипт задаёт `DATABASE_URL=sqlite:///runs/history.db`. Команды выполняются из корня проекта.
+
+```bash
+.venv/bin/alembic upgrade head
+.venv/bin/uvicorn dnd_rag.api.main:create_app --factory
+```
+
+Для отдельной PostgreSQL укажите в `DATABASE_URL` адрес вида `postgresql+psycopg://user:password@localhost:5432/rag` и выполните те же команды. База должна существовать. Проверить соответствие схемы ORM можно командой `.venv/bin/alembic check`.
+
+### В Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Compose задаёт собственный адрес БД, дожидается готовности PostgreSQL и запускает миграции перед Uvicorn. API работает от пользователя `rag`. Каталог с корпусом доступен только для чтения. Сервис слушает на `127.0.0.1:8000`, порт БД наружу не публикуется. При остановке через `docker compose down` история сохраняется в томе `postgres_data`. Локальная SQLite и PostgreSQL в Compose хранят разные истории.
+
+### Работа с API
+
+Откройте [Swagger UI](http://127.0.0.1:8000/docs). Для входа выполните `POST /auth/token` с полями `username` и `password`. В **Authorize** вставьте значение `access_token` без префикса. При вызове через curl нужен заголовок `Authorization: Bearer <токен>`.
+
+| Маршрут | Доступ | Результат |
+|---|---|---|
+| `GET /info` | Открытый | Описание, текущая модель и доступные редакции |
+| `GET /health` | Открытый | Проверка двух редакций в памяти и таблицы истории без вызова модели |
+| `POST /auth/token` | Логин и пароль | JWT администратора |
+| `POST /forward` | JWT | Вопрос длиной 1–2000 символов и `version` строкой `2014` или `2024`. Возвращает ответ, источники и длительность |
+| `GET /history` | JWT | Новые записи первыми. Фильтры `version`, `status`, размер страницы `limit` от 1 до 100 и смещение `offset` от 0 |
+| `GET /stats` | JWT | Число попыток, исходы, редакции, среднее, p50, p95 и p99 в мс |
+| `DELETE /history` | JWT | Удаляет все записи, включая данные для статистики. Возвращает 204 |
+
+Пример получения токена через терминал. Пароль вводится скрыто.
+
+```bash
+API=http://127.0.0.1:8000
+TOKEN=$(.venv/bin/python -c 'import getpass,json; print(json.dumps({"username":"admin","password":getpass.getpass()}))' |
+  curl -fsS "$API/auth/token" -H 'Content-Type: application/json' --data-binary @- |
+  .venv/bin/python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+curl -fsS "$API/history?version=2024&limit=5&offset=0" -H "Authorization: Bearer $TOKEN"
+curl -fsS "$API/stats" -H "Authorization: Bearer $TOKEN"
+```
+
+[Пример платного запроса](../README.md#сервис) использует этот же токен. Успешный HTTP-ответ может иметь статус `answered` или `insufficient_evidence`. Во втором случае подтверждений для содержательного ответа недостаточно.
+
+Коды 401 и 403 означают отсутствие действительного токена или недостаточные права. Код 422 указывает на ошибку входных данных. При некорректном ответе провайдера сервис возвращает 502, при тайм-ауте — 504. Код 503 сообщает о проблеме с готовностью корпуса или БД. Проверка готовности не расходует средства и не проверяет баланс ключа.
+
+Тесты из раздела 5 создают отдельные базы SQLite в каталоге pytest. В них выполняются настоящие миграции, а вызовы модели заменены локальными ответами.
