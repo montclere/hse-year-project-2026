@@ -1,0 +1,32 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install test dependencies
+        run: python -m pip install -e '.[test]'
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: mypy
+        run: python -m mypy
+      - name: Unit and API tests
+        run: python -m pytest -q
+      - name: Docker Compose, migrations and persistent history
+        run: python -m pytest -v -s tests/compose_smoke.py

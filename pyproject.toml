@@ -31,7 +31,8 @@ api = [
     "pyjwt>=2.10,<3",
     "argon2-cffi>=23",
 ]
-dev = ["dnd-rag[api,ml]", "pytest", "ruff", "mypy", "httpx>=0.28,<1"]
+test = ["dnd-rag[api]", "pytest", "ruff", "mypy", "httpx>=0.28,<1"]
+dev = ["dnd-rag[test,ml]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -55,3 +56,4 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = ["torch.*", "transformers.*", "sentence_transformers.*", "huggingface_hub.*"]
 follow_imports = "skip"
+ignore_missing_imports = true

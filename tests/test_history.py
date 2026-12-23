@@ -1,4 +1,52 @@
+import pytest
+from fastapi.testclient import TestClient
+
 from dnd_rag.statistics import summarize
+
+
+def test_filter_before_pagination(authorized):
+    expected = []
+    for i, version in enumerate(["2014", "2024"] * 4):
+        body = {"question": f"Вопрос {i}", "version": version}
+        response = authorized.post("/forward", json=body)
+        assert response.status_code == 200
+        if version == "2014":
+            expected.append(response.json()["id"])
+
+    def page(offset):
+        response = authorized.get(f"/history?version=2014&limit=2&offset={offset}")
+        assert response.status_code == 200
+        return [row["id"] for row in response.json()]
+
+    expected.reverse()
+    assert page(0) == expected[:2]
+    assert page(2) == expected[2:]
+    assert page(4) == []
+
+
+@pytest.mark.parametrize("query", ["limit=0", "limit=-1", "limit=101", "offset=-1"])
+def test_invalid_page(authorized, query):
+    assert authorized.get(f"/history?{query}").status_code == 422
+
+
+def test_history_and_protected_delete_survive_restart(app_factory):
+    with TestClient(app_factory()) as client:
+        login = {"username": "admin", "password": "example-password"}
+        token = client.post("/auth/token", json=login).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        body = {"question": "Вопрос", "version": "2024"}
+        response = client.post("/forward", headers=headers, json=body)
+        assert response.status_code == 200
+        assert client.delete("/history").status_code == 401
+        assert client.delete("/history", headers={"Authorization": "Bearer bad"}).status_code == 401
+
+    with TestClient(app_factory()) as client:
+        assert client.get("/history", headers=headers).json() == [response.json()]
+        assert client.delete("/history", headers=headers).status_code == 204
+
+    with TestClient(app_factory()) as client:
+        assert client.get("/history", headers=headers).json() == []
+        assert client.get("/stats", headers=headers).json()["total"] == 0
 
 
 def test_filters_pagination_and_clear(authorized):
@@ -10,7 +58,6 @@ def test_filters_pagination_and_clear(authorized):
     assert page[0]["sources"][0]["line_start"] == 100
     assert authorized.get("/history?version=2014&status=answered").json() == page
     assert authorized.get("/history?status=error").json() == []
-    assert authorized.get("/history?limit=0").status_code == 422
     assert authorized.get("/stats").json()["by_version"] == {"2014": 1, "2024": 1}
     assert authorized.delete("/history").status_code == 204
     assert authorized.get("/history").json() == []

@@ -11,6 +11,7 @@ QUESTION = {"question": "Как работает Контрзаклинание?
 def test_info_health_and_docs(client):
     info = client.get("/info")
     assert info.status_code == 200
+    assert info.json()["description"].strip()
     assert info.json()["versions"] == ["2014", "2024"]
     assert info.json()["model"] == "test-model"
     assert client.get("/health").json() == {"status": "ready"}
@@ -40,6 +41,7 @@ def test_forward_sources_and_history(authorized):
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "answered"
+    assert body["answer"] == "Ответ"
     assert body["duration_ms"] >= 0
     assert "context" not in body
     (source,) = body["sources"]

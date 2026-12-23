@@ -30,9 +30,8 @@ def database(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch, database, password_hash):
-    settings = load_settings(ROOT / "configs/baseline.toml")
-    settings.raw["corpus"]["output"] = str(tmp_path)
+def corpus(tmp_path):
+    directory = tmp_path / "corpus"
     chunks = [
         {
             "chunk_id": f"{version}:1",
@@ -47,8 +46,15 @@ def client(tmp_path, monkeypatch, database, password_hash):
         }
         for version in ("2014", "2024")
     ]
-    write_jsonl(tmp_path / "chunks.jsonl", chunks)
-    write_json(tmp_path / "manifest.json", {"corpus_hash": fingerprint(chunks)})
+    write_jsonl(directory / "chunks.jsonl", chunks)
+    write_json(directory / "manifest.json", {"corpus_hash": fingerprint(chunks)})
+    return directory
+
+
+@pytest.fixture
+def app_factory(monkeypatch, database, password_hash, corpus):
+    settings = load_settings(ROOT / "configs/baseline.toml")
+    settings.raw["corpus"]["output"] = str(corpus)
     monkeypatch.setattr(main, "load_settings", lambda path: settings)
     monkeypatch.setenv("AITUNNEL_API_KEY", "unused")
     monkeypatch.setenv("AITUNNEL_MODEL", "test-model")
@@ -71,7 +77,12 @@ def client(tmp_path, monkeypatch, database, password_hash):
         return SimpleNamespace(choices=[choice], usage=None, model=self.model, id="test"), 0.1
 
     monkeypatch.setattr(Generator, "_complete", complete)
-    with TestClient(main.create_app()) as api:
+    return main.create_app
+
+
+@pytest.fixture
+def client(app_factory):
+    with TestClient(app_factory()) as api:
         yield api
 
 
