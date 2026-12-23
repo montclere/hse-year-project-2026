@@ -18,7 +18,7 @@ def normalize(text: str) -> str:
 def render_table(markup: str) -> str:
     """Развернуть rowspan/colspan, сохранив заголовки и значения таблицы."""
     table = lxml_html.fromstring(markup)
-    pending = {}
+    pending: dict[int, tuple[str, int]] = {}
     rows = []
     for row in table.xpath(".//tr"):
         cells, column = [], 0
@@ -89,7 +89,10 @@ def read_sections(source: dict, root: Path) -> list[Section]:
         parts = [(row["page"], row["text"]) for row in read_jsonl(path)]
     else:
         parts = [(None, path.read_text(encoding="utf-8"))]
-    sections, stack, body, pages = [], [], [], set()
+    sections: list[Section] = []
+    stack: list[tuple[int, str]] = []
+    body: list[str] = []
+    pages: set[int] = set()
     start_line, line_number, ordinal = None, 0, 0
 
     def flush():

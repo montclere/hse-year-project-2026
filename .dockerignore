@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!src/
+!src/dnd_rag/
+!src/dnd_rag/**/*.py
+!configs/
+!configs/baseline.toml
+!alembic.ini
+!alembic/
+!alembic/**/*.py
+!alembic/script.py.mako
+**/__pycache__/

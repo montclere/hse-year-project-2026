@@ -16,6 +16,7 @@ import re
 import sys
 import warnings
 from pathlib import Path
+from typing import TypedDict
 
 import pymupdf
 import pymupdf4llm
@@ -30,7 +31,9 @@ OPEN5E = ROOT / "data" / "raw" / "open5e" / "2024"
 TOC_PAGES = 4  # первые страницы: титул, лицензия, оглавление
 HEAD = re.compile(r"^(#+) (.*)$")
 # название заклинания, склеенное с курсивной подписью: **Acid SplASh** _Evocation Cantrip (...)_
-INLINE_SPELL = re.compile(r"^\*\*(?P<name>[^*]+)\*\* (?P<sub>_(?:[A-Za-z]+ Cantrip|Level \d)[^_]*_)$")
+INLINE_SPELL = re.compile(
+    r"^\*\*(?P<name>[^*]+)\*\* (?P<sub>_(?:[A-Za-z]+ Cantrip|Level \d)[^_]*_)$"
+)
 
 
 def norm(s: str) -> str:
@@ -86,17 +89,25 @@ def restructure(text: str, toc_levels: dict[str, int], parent: int) -> tuple[str
     return "\n".join(out), parent
 
 
+class Page(TypedDict):
+    page: int
+    text: str
+
+
 def main() -> None:
     if not PDF.exists():
         sys.exit(f"нет файла {PDF}: положите SRD_CC_v5.2.1.pdf в data/raw/srd-5.2.1/")
     doc = pymupdf.open(PDF)
-    chunks = pymupdf4llm.to_markdown(doc, page_chunks=True, header=False, footer=False, show_progress=False)
+    chunks = pymupdf4llm.to_markdown(
+        doc, page_chunks=True, header=False, footer=False, show_progress=False
+    )
     toc_by_page: dict[int, dict[str, int]] = {}
     for lvl, title, pno in doc.get_toc():
         if lvl >= 2:  # уровень 1 это название документа; глава ТОС 2 -> заголовок #
             toc_by_page.setdefault(pno, {})[norm(title)] = lvl - 1
     OUT.mkdir(parents=True, exist_ok=True)
-    pages, parent = [], 1
+    pages: list[Page] = []
+    parent = 1
     for i, ch in enumerate(chunks, start=1):
         if i <= TOC_PAGES:
             continue
@@ -113,12 +124,20 @@ def main() -> None:
 
 def validate(doc: pymupdf.Document, md: str) -> None:
     """Проверки качества: заголовки из оглавления PDF и сущности Open5e должны находиться."""
-    heads = [(len(m.group(1)), re.sub(r"[*_]", "", m.group(2)).strip()) for m in re.finditer(r"^(#+) (.*)$", md, re.M)]
+    heads = [
+        (len(m.group(1)), re.sub(r"[*_]", "", m.group(2)).strip())
+        for m in re.finditer(r"^(#+) (.*)$", md, re.MULTILINE)
+    ]
     head_set = {norm(h) for _, h in heads}
-    print("заголовков по уровням:", {lvl: sum(1 for l, _ in heads if l == lvl) for lvl in sorted({l for l, _ in heads})})
+    print(
+        "заголовков по уровням:",
+        {lvl: sum(1 for l, _ in heads if l == lvl) for lvl in sorted({l for l, _ in heads})},
+    )
     toc = [t for lvl, t, p in doc.get_toc() if p > TOC_PAGES]
     miss = [t for t in toc if norm(t) not in head_set]
-    print(f"оглавление PDF: найдено как заголовки {len(toc) - len(miss)}/{len(toc)}; нет: {miss[:12]}")
+    print(
+        f"оглавление PDF: найдено как заголовки {len(toc) - len(miss)}/{len(toc)}; нет: {miss[:12]}"
+    )
     for name, fname in [("заклинания", "spells.json"), ("монстры", "creatures.json")]:
         path = OPEN5E / fname
         if not path.exists():
@@ -126,7 +145,9 @@ def validate(doc: pymupdf.Document, md: str) -> None:
             continue
         names = [x["name"] for x in json.load(path.open())]
         miss = [n for n in names if norm(n) not in head_set]
-        print(f"Open5e {name}: найдено как заголовки {len(names) - len(miss)}/{len(names)}; нет: {miss[:12]}")
+        print(
+            f"Open5e {name}: найдено как заголовки {len(names) - len(miss)}/{len(names)}; нет: {miss[:12]}"
+        )
     leftovers = len(re.findall(r"System Reference Document 5\.2\.1", md))
     print(f"остатков колонтитула в тексте: {leftovers}")
 

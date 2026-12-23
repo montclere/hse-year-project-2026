@@ -21,7 +21,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,8 +34,19 @@ SRD_REPO = "https://github.com/gabrielrega/cc-srd5.git"
 # Open5e API v2, параметры проверены 2026-11-06 (ключи документов см. /v2/documents/).
 OPEN5E_BASE = "https://api.open5e.com/v2"
 OPEN5E_VERSIONS = {"2014": "srd-2014", "2024": "srd-2024"}  # версия -> document key
-OPEN5E_ENDPOINTS = ["spells", "classes", "creatures", "items", "magicitems", "weapons", "armor",
-                    "feats", "backgrounds", "species", "rules"]
+OPEN5E_ENDPOINTS = [
+    "spells",
+    "classes",
+    "creatures",
+    "items",
+    "magicitems",
+    "weapons",
+    "armor",
+    "feats",
+    "backgrounds",
+    "species",
+    "rules",
+]
 # Проверено 2026-11-06: именно __in даёт верную версию на всех эндпоинтах
 # (document__key на items/magicitems возвращает не ту версию).
 OPEN5E_FILTER_PARAM = "document__key__in"
@@ -50,7 +61,7 @@ SE_TAGS = {"dnd-5e"}
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def record(name: str, **info) -> None:
@@ -72,7 +83,9 @@ def get_json(url: str, retries: int = 4, timeout: int = 60) -> dict:
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last = exc
             wait = 2**attempt
-            print(f"  попытка {attempt}/{retries} не удалась ({exc}); жду {wait} с", file=sys.stderr)
+            print(
+                f"  попытка {attempt}/{retries} не удалась ({exc}); жду {wait} с", file=sys.stderr
+            )
             time.sleep(wait)
     raise RuntimeError(f"не удалось получить {url}: {last}")
 
@@ -89,18 +102,24 @@ def cmd_srd(args: argparse.Namespace) -> None:
     md = dest / "cc-srd5.md"
     if not md.exists():
         sys.exit(f"[srd] нет файла {md}: структура репозитория изменилась")
-    record("srd-5.1", url=SRD_REPO, file=str(md.relative_to(ROOT)), license="CC BY 4.0",
-           note="SRD 5.1 (правила 2014) в Markdown; защищённые термины заменены общими")
+    record(
+        "srd-5.1",
+        url=SRD_REPO,
+        file=str(md.relative_to(ROOT)),
+        license="CC BY 4.0",
+        note="SRD 5.1 (правила 2014) в Markdown; защищённые термины заменены общими",
+    )
     print(f"[srd] готово: {md} ({md.stat().st_size / 1e6:.1f} МБ)")
 
 
 def fetch_all(url: str) -> list[dict]:
     """Обойти пагинацию (поле next) и собрать results."""
     items: list[dict] = []
-    while url:
-        page = get_json(url)
+    next_url: str | None = url
+    while next_url:
+        page = get_json(next_url)
         items.extend(page.get("results", []))
-        url = page.get("next")
+        next_url = page.get("next")
         print(f"  собрано {len(items)} из {page.get('count', '?')}")
     return items
 
@@ -123,8 +142,11 @@ def download_open5e(out: Path, url: str, label: str, expect_doc: str | None, for
     if expect_doc:  # страховка от фильтра, который API молча проигнорировал
         wrong = [i for i in items if doc_key(i) != expect_doc]
         if wrong:
-            print(f"[open5e] ОШИБКА {label}: {len(wrong)} из {len(items)} записей не из {expect_doc}; "
-                  "файл не сохранён", file=sys.stderr)
+            print(
+                f"[open5e] ОШИБКА {label}: {len(wrong)} из {len(items)} записей не из {expect_doc}; "
+                "файл не сохранён",
+                file=sys.stderr,
+            )
             return
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(items, ensure_ascii=False))
@@ -135,12 +157,22 @@ def cmd_open5e(args: argparse.Namespace) -> None:
     for version, key in OPEN5E_VERSIONS.items():
         for endpoint in OPEN5E_ENDPOINTS:
             url = f"{OPEN5E_BASE}/{endpoint}/?{OPEN5E_FILTER_PARAM}={key}&limit={OPEN5E_PAGE_SIZE}"
-            download_open5e(RAW / "open5e" / version / f"{endpoint}.json", url,
-                            f"{version}/{endpoint}", key, args.force)
+            download_open5e(
+                RAW / "open5e" / version / f"{endpoint}.json",
+                url,
+                f"{version}/{endpoint}",
+                key,
+                args.force,
+            )
     for endpoint in OPEN5E_UNFILTERED:
         url = f"{OPEN5E_BASE}/{endpoint}/?limit={OPEN5E_PAGE_SIZE}"
-        download_open5e(RAW / "open5e" / "unfiltered" / f"{endpoint}.json", url,
-                        f"unfiltered/{endpoint}", None, args.force)
+        download_open5e(
+            RAW / "open5e" / "unfiltered" / f"{endpoint}.json",
+            url,
+            f"unfiltered/{endpoint}",
+            None,
+            args.force,
+        )
     print("[open5e] готово, файлы в data/raw/open5e/")
 
 
@@ -154,8 +186,12 @@ def cmd_se_extract(args: argparse.Namespace) -> None:
     dest = RAW / "stackexchange"
     dest.mkdir(parents=True, exist_ok=True)
     subprocess.run([seven_zip, "x", str(archive), f"-o{dest}", "Posts.xml", "-y"], check=True)
-    record("stackexchange/Posts.xml", archive=archive.name, license="CC BY-SA",
-           note="только Posts.xml из дампа rpg.stackexchange.com")
+    record(
+        "stackexchange/Posts.xml",
+        archive=archive.name,
+        license="CC BY-SA",
+        note="только Posts.xml из дампа rpg.stackexchange.com",
+    )
     print(f"[se-extract] готово: {dest / 'Posts.xml'}")
 
 
@@ -180,9 +216,13 @@ def cmd_se_filter(args: argparse.Namespace) -> None:
             tags = parse_tags(a.get("Tags", ""))
             if tags & SE_TAGS:
                 questions[a["Id"]] = {
-                    "id": a["Id"], "title": a.get("Title", ""), "body": a.get("Body", ""),
-                    "tags": sorted(tags), "score": int(a.get("Score", 0)),
-                    "created": a.get("CreationDate"), "accepted_answer_id": a.get("AcceptedAnswerId"),
+                    "id": a["Id"],
+                    "title": a.get("Title", ""),
+                    "body": a.get("Body", ""),
+                    "tags": sorted(tags),
+                    "score": int(a.get("Score", 0)),
+                    "created": a.get("CreationDate"),
+                    "accepted_answer_id": a.get("AcceptedAnswerId"),
                 }
         elif a.get("PostTypeId") == "2":
             q = questions.get(a.get("ParentId", ""))
@@ -195,12 +235,16 @@ def cmd_se_filter(args: argparse.Namespace) -> None:
         for q in questions.values():
             q["accepted_answer"] = accepted.get(q["id"])
             f.write(json.dumps(q, ensure_ascii=False) + "\n")
-    print(f"[se-filter] вопросов: {len(questions)}, с принятым ответом: "
-          f"{sum(1 for q in questions.values() if q['accepted_answer'])} -> {out.relative_to(ROOT)}")
+    print(
+        f"[se-filter] вопросов: {len(questions)}, с принятым ответом: "
+        f"{sum(1 for q in questions.values() if q['accepted_answer'])} -> {out.relative_to(ROOT)}"
+    )
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("--force", action="store_true", help="перекачать, даже если файлы уже есть")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("srd").set_defaults(func=cmd_srd)
@@ -209,7 +253,9 @@ def main() -> None:
     sx.add_argument("archive")
     sx.set_defaults(func=cmd_se_extract)
     sf = sub.add_parser("se-filter")
-    sf.add_argument("--posts", help="путь к Posts.xml (по умолчанию data/raw/stackexchange/Posts.xml)")
+    sf.add_argument(
+        "--posts", help="путь к Posts.xml (по умолчанию data/raw/stackexchange/Posts.xml)"
+    )
     sf.set_defaults(func=cmd_se_filter)
     args = p.parse_args()
     args.func(args)

@@ -60,6 +60,8 @@ def test_translation_uses_only_original_question_and_respects_call_limit(
             return [], 0.0
 
     client = FakeGenerator()
+    # Тест лимита вызовов не требует установки моделей и их библиотек.
+    monkeypatch.setattr(cli, "package_version", lambda name: "test")
     monkeypatch.setattr(generation, "Generator", lambda settings: client)
     monkeypatch.setattr(cli, "Retriever", lambda settings: FakeRetriever())
     q = {

@@ -1,0 +1,15 @@
+# Дополнение к корневому compose.yaml только для интеграционного теста.
+services:
+  api:
+    volumes:
+      - ${TEST_CORPUS:?}:/app/data/processed/baseline:ro
+      - ${TEST_CONFIG:?}:/app/configs/baseline.toml:ro
+    healthcheck:
+      interval: 2s
+      retries: 20
+
+  model:
+    build: .
+    volumes:
+      - ./tests/fake_llm.py:/app/fake_llm.py:ro
+    command: ["uvicorn", "fake_llm:app", "--host", "0.0.0.0", "--port", "8001"]

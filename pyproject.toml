@@ -12,8 +12,6 @@ dependencies = [
     "lxml>=6,<7",
     "numpy>=2,<3",
     "rank-bm25==0.2.2",
-    "sentence-transformers>=5,<6",
-    "scikit-learn>=1.6,<2",
     "openai>=2,<3",
     "python-dotenv>=1,<2",
 ]
@@ -22,7 +20,19 @@ dependencies = [
 dnd-rag = "dnd_rag.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+ml = ["sentence-transformers>=5,<6", "scikit-learn>=1.6,<2"]
+api = [
+    "fastapi>=0.120,<1",
+    "uvicorn>=0.35,<1",
+    "pydantic>=2.10,<3",
+    "sqlalchemy>=2.0,<2.1",
+    "alembic>=1.15,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pyjwt>=2.10,<3",
+    "argon2-cffi>=23",
+]
+test = ["dnd-rag[api]", "pytest", "ruff", "mypy", "httpx>=0.28,<1"]
+dev = ["dnd-rag[test,ml]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -31,3 +41,19 @@ where = ["src"]
 target-version = "py312"
 line-length = 100
 extend-exclude = ["data", "notebooks"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/dnd_rag", "tests", "alembic", "scripts"]
+check_untyped_defs = true
+warn_unused_ignores = true
+cache_dir = ".cache/mypy"
+
+[[tool.mypy.overrides]]
+module = ["rank_bm25", "sklearn.*", "lxml.*", "pymupdf.*", "pymupdf4llm.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "transformers.*", "sentence_transformers.*", "huggingface_hub.*"]
+follow_imports = "skip"
+ignore_missing_imports = true
